@@ -561,11 +561,11 @@ export default function Dashboard() {
             <span
               className={
                 metrics.lastSyncRun.status === "complete"
-                  ? "text-green-600"
+                  ? "text-green-600 dark:text-green-400"
                   : metrics.lastSyncRun.status === "partial"
                     ? "text-yellow-600"
                     : metrics.lastSyncRun.status === "error"
-                      ? "text-red-600"
+                      ? "text-red-600 dark:text-red-400"
                       : "text-blue-600"
               }
             >
@@ -609,15 +609,15 @@ export default function Dashboard() {
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Lines Changed</CardTitle>
             <div className="flex gap-1">
-              <Plus className="h-4 w-4 text-green-600" />
-              <Minus className="h-4 w-4 text-red-600" />
+              <Plus className="h-4 w-4 text-green-600 dark:text-green-400" />
+              <Minus className="h-4 w-4 text-red-600 dark:text-red-400" />
             </div>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              <span className="text-green-600">+{metrics.summary.additions.toLocaleString()}</span>
+              <span className="text-green-600 dark:text-green-400">+{metrics.summary.additions.toLocaleString()}</span>
               {" / "}
-              <span className="text-red-600">-{metrics.summary.deletions.toLocaleString()}</span>
+              <span className="text-red-600 dark:text-red-400">-{metrics.summary.deletions.toLocaleString()}</span>
             </div>
           </CardContent>
         </Card>
@@ -957,8 +957,8 @@ export default function Dashboard() {
                         <td className="px-4 py-2 text-right text-muted-foreground">
                           {row.avg_commit_size.toLocaleString()}
                         </td>
-                        <td className="px-4 py-2 text-right text-green-600">+{row.additions.toLocaleString()}</td>
-                        <td className="px-4 py-2 text-right text-red-600">-{row.deletions.toLocaleString()}</td>
+                        <td className="px-4 py-2 text-right text-green-600 dark:text-green-400">+{row.additions.toLocaleString()}</td>
+                        <td className="px-4 py-2 text-right text-red-600 dark:text-red-400">-{row.deletions.toLocaleString()}</td>
                       </tr>
                     ))
                   : sortedContributorMetrics.map((row, idx) => (
@@ -977,8 +977,8 @@ export default function Dashboard() {
                         <td className="px-4 py-2 text-right text-muted-foreground">
                           {row.avg_commit_size.toLocaleString()}
                         </td>
-                        <td className="px-4 py-2 text-right text-green-600">+{row.additions.toLocaleString()}</td>
-                        <td className="px-4 py-2 text-right text-red-600">-{row.deletions.toLocaleString()}</td>
+                        <td className="px-4 py-2 text-right text-green-600 dark:text-green-400">+{row.additions.toLocaleString()}</td>
+                        <td className="px-4 py-2 text-right text-red-600 dark:text-red-400">-{row.deletions.toLocaleString()}</td>
                       </tr>
                     ))}
               </tbody>

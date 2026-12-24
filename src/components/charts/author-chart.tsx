@@ -29,7 +29,7 @@ export function ContributorChart({ data }: ContributorChartProps) {
           width={100}
         />
         <Tooltip />
-        <Bar dataKey="commits" fill="hsl(222.2 47.4% 11.2%)" />
+        <Bar dataKey="commits" fill="hsl(var(--chart-1))" />
       </BarChart>
     </ResponsiveContainer>
   );

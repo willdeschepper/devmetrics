@@ -32,18 +32,18 @@ interface CadenceChartProps {
 }
 
 const COLORS = [
-  "hsl(222, 47%, 31%)",
-  "hsl(173, 58%, 39%)",
-  "hsl(43, 74%, 49%)",
-  "hsl(12, 76%, 61%)",
-  "hsl(262, 52%, 47%)",
-  "hsl(197, 71%, 52%)",
-  "hsl(339, 82%, 51%)",
-  "hsl(83, 45%, 52%)",
+  "hsl(var(--chart-1))",
+  "hsl(var(--chart-2))",
+  "hsl(var(--chart-3))",
+  "hsl(var(--chart-4))",
+  "hsl(var(--chart-5))",
+  "hsl(var(--chart-6))",
+  "hsl(var(--chart-7))",
+  "hsl(var(--chart-8))",
 ];
 
 // github contribution graph colors
-const HEAT_COLORS = ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"];
+const HEAT_COLORS = ["var(--heat-0)", "var(--heat-1)", "var(--heat-2)", "var(--heat-3)", "var(--heat-4)"];
 
 function heatColor(value: number, max: number): string {
   if (max === 0 || value === 0) return HEAT_COLORS[0];

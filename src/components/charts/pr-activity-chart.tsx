@@ -37,7 +37,7 @@ export function PRActivityChart({ data }: PRActivityChartProps) {
           type="monotone"
           dataKey="opened"
           name="Opened"
-          stroke="hsl(222, 47%, 31%)"
+          stroke="hsl(var(--chart-1))"
           strokeWidth={2}
           dot={false}
         />
@@ -45,7 +45,7 @@ export function PRActivityChart({ data }: PRActivityChartProps) {
           type="monotone"
           dataKey="merged"
           name="Merged"
-          stroke="hsl(173, 58%, 39%)"
+          stroke="hsl(var(--chart-2))"
           strokeWidth={2}
           dot={false}
         />

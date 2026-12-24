@@ -37,7 +37,7 @@ export function ReviewActivityChart({ data }: ReviewActivityChartProps) {
           type="monotone"
           dataKey="reviews"
           name="Reviews"
-          stroke="hsl(262, 52%, 47%)"
+          stroke="hsl(var(--chart-5))"
           strokeWidth={2}
           dot={false}
         />
@@ -45,7 +45,7 @@ export function ReviewActivityChart({ data }: ReviewActivityChartProps) {
           type="monotone"
           dataKey="approvals"
           name="Approvals"
-          stroke="hsl(173, 58%, 39%)"
+          stroke="hsl(var(--chart-2))"
           strokeWidth={2}
           dot={false}
         />

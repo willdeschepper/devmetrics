@@ -23,16 +23,16 @@ interface ActivityStackedChartProps {
 
 // color palette for different contributors
 const COLORS = [
-  "hsl(222, 47%, 31%)",
-  "hsl(173, 58%, 39%)",
-  "hsl(43, 74%, 49%)",
-  "hsl(12, 76%, 61%)",
-  "hsl(262, 52%, 47%)",
-  "hsl(197, 71%, 52%)",
-  "hsl(339, 82%, 51%)",
-  "hsl(83, 45%, 52%)",
-  "hsl(27, 87%, 54%)",
-  "hsl(291, 47%, 51%)",
+  "hsl(var(--chart-1))",
+  "hsl(var(--chart-2))",
+  "hsl(var(--chart-3))",
+  "hsl(var(--chart-4))",
+  "hsl(var(--chart-5))",
+  "hsl(var(--chart-6))",
+  "hsl(var(--chart-7))",
+  "hsl(var(--chart-8))",
+  "hsl(var(--chart-9))",
+  "hsl(var(--chart-10))",
 ];
 
 export function ActivityStackedChart({ data }: ActivityStackedChartProps) {

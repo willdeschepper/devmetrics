@@ -34,7 +34,7 @@ export function ActivityChart({ data }: ActivityChartProps) {
         <Line
           type="monotone"
           dataKey="commits"
-          stroke="hsl(222.2 47.4% 11.2%)"
+          stroke="hsl(var(--chart-1))"
           strokeWidth={2}
           dot={false}
         />

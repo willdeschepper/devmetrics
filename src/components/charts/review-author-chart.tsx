@@ -32,8 +32,8 @@ export function ReviewContributorChart({ data }: ReviewContributorChartProps) {
         />
         <Tooltip />
         <Legend />
-        <Bar dataKey="total_reviews" name="Reviews" fill="hsl(262, 52%, 47%)" />
-        <Bar dataKey="approvals" name="Approvals" fill="hsl(173, 58%, 39%)" />
+        <Bar dataKey="total_reviews" name="Reviews" fill="hsl(var(--chart-5))" />
+        <Bar dataKey="approvals" name="Approvals" fill="hsl(var(--chart-2))" />
       </BarChart>
     </ResponsiveContainer>
   );

@@ -31,8 +31,8 @@ export function PRContributorChart({ data }: PRContributorChartProps) {
         />
         <Tooltip />
         <Legend />
-        <Bar dataKey="total" name="Opened" fill="hsl(222, 47%, 31%)" />
-        <Bar dataKey="merged" name="Merged" fill="hsl(173, 58%, 39%)" />
+        <Bar dataKey="total" name="Opened" fill="hsl(var(--chart-1))" />
+        <Bar dataKey="merged" name="Merged" fill="hsl(var(--chart-2))" />
       </BarChart>
     </ResponsiveContainer>
   );

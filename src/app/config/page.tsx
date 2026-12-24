@@ -189,27 +189,27 @@ export default function ConfigPage() {
         <Card
           className={
             status.tokenConfigured
-              ? "border-green-200 bg-green-50/50"
-              : "border-red-200 bg-red-50/50"
+              ? "border-green-200 bg-green-50/50 dark:border-green-900 dark:bg-green-950/30"
+              : "border-red-200 bg-red-50/50 dark:border-red-900 dark:bg-red-950/30"
           }
         >
           <CardContent className="pt-6">
             <div className="flex items-start gap-3">
               {status.tokenConfigured ? (
-                <CheckCircle2 className="h-5 w-5 text-green-600 mt-0.5" />
+                <CheckCircle2 className="h-5 w-5 text-green-600 dark:text-green-400 mt-0.5" />
               ) : (
-                <AlertCircle className="h-5 w-5 text-red-600 mt-0.5" />
+                <AlertCircle className="h-5 w-5 text-red-600 dark:text-red-400 mt-0.5" />
               )}
               <div className="flex-1">
                 {status.tokenConfigured ? (
                   <>
-                    <p className="font-medium text-green-800">GitHub token configured</p>
+                    <p className="font-medium text-green-800 dark:text-green-300">GitHub token configured</p>
                     {status.rateLimit && (
-                      <p className="text-sm text-green-700 mt-1">
+                      <p className="text-sm text-green-700 dark:text-green-400 mt-1">
                         API rate limit: {status.rateLimit.remaining.toLocaleString()} /{" "}
                         {status.rateLimit.limit.toLocaleString()} requests remaining
                         {status.rateLimit.remaining < 100 && (
-                          <span className="text-yellow-700 ml-2">
+                          <span className="text-yellow-700 dark:text-yellow-300 ml-2">
                             (resets {new Date(status.rateLimit.resetAt).toLocaleTimeString()})
                           </span>
                         )}
@@ -218,12 +218,12 @@ export default function ConfigPage() {
                   </>
                 ) : (
                   <>
-                    <p className="font-medium text-red-800">GitHub token not configured</p>
-                    <p className="text-sm text-red-700 mt-1">
+                    <p className="font-medium text-red-800 dark:text-red-300">GitHub token not configured</p>
+                    <p className="text-sm text-red-700 dark:text-red-400 mt-1">
                       {status.tokenError ||
                         "Set GITHUB_TOKEN in your .env.local file to sync data."}
                     </p>
-                    <p className="text-sm text-red-600 mt-2">
+                    <p className="text-sm text-red-600 dark:text-red-400 mt-2">
                       <a
                         href="https://github.com/settings/tokens"
                         target="_blank"
@@ -232,7 +232,7 @@ export default function ConfigPage() {
                       >
                         Create a token
                       </a>{" "}
-                      with the <code className="bg-red-100 px-1 rounded">repo</code> scope.
+                      with the <code className="bg-red-100 dark:bg-red-950 px-1 rounded">repo</code> scope.
                     </p>
                   </>
                 )}
