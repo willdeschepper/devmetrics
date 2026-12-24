@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { ChartBarIcon } from "lucide-react";
-
-const inter = Inter({ subsets: ["latin"] });
+import { LogoutButton } from "@/components/logout-button";
 
 const title = "Developer Metrics";
 
@@ -15,7 +13,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className="font-sans">
         <div className="flex min-h-screen flex-col bg-background">
           <header className="border-b">
             <div className="container mx-auto flex items-center justify-between px-4 py-4">
@@ -33,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <a href="/changelog" className="text-sm hover:text-primary">
                   Changelog
                 </a>
+                <LogoutButton />
               </nav>
             </div>
           </header>

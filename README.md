@@ -177,3 +177,30 @@ See [CHANGELOG.md](CHANGELOG.md) for version history and release notes.
 ## License
 
 MIT
+
+## Secure Railway deployment
+
+The production entry point (`yarn start`) requires GitHub OAuth and an
+allowlisted numeric GitHub account ID. All dashboard pages and data APIs are
+protected by server-side session validation. The health probe (`/healthz`)
+contains no application data.
+
+Register a GitHub OAuth App with a homepage matching your Railway HTTPS domain
+and a redirect URI of `https://<your-domain>/api/auth/callback/github`. Do not
+enable wildcard redirects. Configure these Railway service variables:
+
+- `AUTH_URL`: your canonical HTTPS origin (no path).
+- `AUTH_SECRET`: a cryptographically random secret of at least 32 characters.
+- `AUTH_GITHUB_ID`: OAuth application client ID.
+- `AUTH_GITHUB_SECRET`: OAuth application client secret.
+- `ALLOWED_GITHUB_USER_ID`: numeric GitHub account ID authorized to sign in.
+- `GITHUB_TOKEN`: separate read-only token used for repository metrics.
+
+Seal secrets in Railway where possible; never commit their values. Browser
+sessions expire after eight hours and can be ended using **Sign out**. GitHub
+OAuth is used for identity only, not to collect repository metrics. The
+production server fails closed when required OAuth settings are missing.
+
+Use Node 22, mount a persistent volume at `/app/data`, and set the healthcheck
+path to `/healthz`. The previous Basic Auth username/password variables are
+obsolete and should be removed after the OAuth deployment is verified.
